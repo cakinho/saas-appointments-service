@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  core-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: core-db
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=Core@123456
+    ports:
+      - "1433:1433"
+    volumes:
+      - core_data:/var/opt/mssql
+
+  api:
+    build: .
+    image: core-service-api:latest
+    container_name: core-service-api
+    depends_on:
+      - core-db
+    ports:
+      - "5001:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__CoreDb=Server=core-db,1433;Database=core;User Id=sa;Password=Core@123456;TrustServerCertificate=True;
+
+volumes:
+  core_data:
