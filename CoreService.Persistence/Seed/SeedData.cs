@@ -8,10 +8,33 @@ public static class SeedData
 {
     public static void Inicializar(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<UserBarber>().HasData(
-            new UserBarber
+        // Plan fixo
+        modelBuilder.Entity<Plan>().HasData(
+            new Plan("plan-basic", new DateTimeOffset(2025, 07, 22, 12, 0, 0, TimeSpan.Zero))
             {
-                Id = "admin-user-id-fixo",
+                Name = "Basic",
+                MaxProfessionals = 5,
+                MaxService = 10,
+                UpdatedAt = null
+            }
+        );
+
+        // Business fixo referenciando o plan acima
+        modelBuilder.Entity<Business>().HasData(
+            new Business("business-test", new DateTimeOffset(2025, 07, 22, 12, 0, 0, TimeSpan.Zero))
+            {
+                Name = "Barbearia Teste",
+                IsActive = true,
+                Subdomain = "barbearia-teste",
+                PlanId = "plan-basic",
+                UpdatedAt = null
+            }
+        );
+
+        // Usuário fixo referenciando business acima
+        modelBuilder.Entity<User>().HasData(
+            new User("admin-user-id-fixo", new DateTimeOffset(2025, 07, 22, 12, 0, 0, TimeSpan.Zero))
+            {
                 Name = "Admin",
                 Email = "admin@barbearia.com",
                 Phone = "11977770092",
@@ -19,7 +42,7 @@ public static class SeedData
                 Rules = UserRules.AdminUser,
                 BusinessId = "business-test",
                 IsMainProfile = true,
-                CreatedAt = DateTimeOffset.UtcNow
+                IsActive = true
             }
         );
     }

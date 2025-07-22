@@ -5,8 +5,9 @@ using CoreService.Domain.Enumerations;
 using CoreService.Domain.Interfaces;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using UserEntity = CoreService.Domain.Entities.User;
 
-namespace CoreService.Application.Handlers.User;
+namespace CoreService.Application.Handlers.Users;
 
 public class CreateBarberHandler : IRequestHandler<CreateBarberRequest, string>
 {
@@ -31,20 +32,28 @@ public class CreateBarberHandler : IRequestHandler<CreateBarberRequest, string>
         }
 
         var senhaHash = _hashService.Hash(request.Senha);
-        var usuario = new UserBarber(
-            request.Nome,
-            request.Email,
-            senhaHash,
-            request.Telefone);
-        
-        await _context.AddAsync(usuario, cancellationToken);
+
+        var user = new UserEntity
+        {
+            Name = request.Nome,
+            Email = request.Email,
+            PasswordHash = senhaHash,
+            Rules = UserRules.User,
+            Phone = request.Telefone,
+            IsActive = true,
+            BusinessId = "123",
+            IsMainProfile = false,
+            UpdatedAt = DateTime.UtcNow
+        };
+
+        await _context.AddAsync(user, cancellationToken);
 
         // Comissão produto
         if (request.PercentualProduto.HasValue)
         {
             var comissaoProduto = new CommissionRule()
             {
-                UserId = usuario.Id,
+                UserId = user.Id,
                 Type = CommissionRuleType.Product,
                 Percentual = request.PercentualProduto.Value,
                 Status = CommissionRuleStatus.Active
@@ -57,7 +66,7 @@ public class CreateBarberHandler : IRequestHandler<CreateBarberRequest, string>
         {
             var comissaoServico = new CommissionRule()
             {
-                UserId = usuario.Id,
+                UserId = user.Id,
                 Type = CommissionRuleType.Service,
                 Percentual = request.PercentualServico.Value,
                 Status = CommissionRuleStatus.Active
@@ -67,6 +76,6 @@ public class CreateBarberHandler : IRequestHandler<CreateBarberRequest, string>
 
         await _context.SaveChangesAsync(cancellationToken);
 
-        return usuario.Id;
+        return user.Id;
     }
 }

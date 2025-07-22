@@ -9,5 +9,8 @@ public class Plan : BaseEntity
     public int MaxService { get; set; }
     public DateTimeOffset? UpdatedAt { get; set; }
 
-    public IList<Business> Businesses { get; set; }
+    public IList<Business> Businesses { get; set; } = [];
+
+     // Construtor para seed
+    public Plan(string id, DateTimeOffset createdAt) : base(id, createdAt) { }
 }

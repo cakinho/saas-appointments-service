@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace CoreService.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class SeedUsuarioInicial : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -193,7 +193,7 @@ namespace CoreService.Persistence.Migrations
                     Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     UserId = table.Column<string>(type: "nvarchar(450)", nullable: true),
                     Type = table.Column<int>(type: "int", nullable: false),
-                    Percentual = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    Percentual = table.Column<decimal>(type: "decimal(5,2)", nullable: false),
                     Status = table.Column<int>(type: "int", nullable: false),
                     CreatedAt = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false)
                 },
@@ -208,9 +208,19 @@ namespace CoreService.Persistence.Migrations
                 });
 
             migrationBuilder.InsertData(
+                table: "Plan",
+                columns: new[] { "Id", "CreatedAt", "MaxProfessionals", "MaxService", "Name", "UpdatedAt" },
+                values: new object[] { "plan-basic", new DateTimeOffset(new DateTime(2025, 7, 22, 12, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 5, 10, "Basic", null });
+
+            migrationBuilder.InsertData(
+                table: "Business",
+                columns: new[] { "Id", "CreatedAt", "IsActive", "Name", "PlanId", "Subdomain", "UpdatedAt" },
+                values: new object[] { "business-test", new DateTimeOffset(new DateTime(2025, 7, 22, 12, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), true, "Barbearia Teste", "plan-basic", "barbearia-teste", null });
+
+            migrationBuilder.InsertData(
                 table: "Users",
-                columns: new[] { "Id", "BusinessId", "CreatedAt", "Discriminator", "Email", "IsMainProfile", "Name", "PasswordHash", "Phone", "Rules", "UpdatedAt" },
-                values: new object[] { "admin-user-id-fixo", "business-test", new DateTimeOffset(new DateTime(2025, 7, 22, 0, 21, 51, 239, DateTimeKind.Unspecified).AddTicks(9998), new TimeSpan(0, 0, 0, 0, 0)), "UserBarber", "admin@barbearia.com", true, "Admin", "senha123", "11977770092", 0, new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)) });
+                columns: new[] { "Id", "BusinessId", "CreatedAt", "Discriminator", "Email", "IsActive", "IsMainProfile", "Name", "PasswordHash", "Phone", "Rules", "UpdatedAt" },
+                values: new object[] { "admin-user-id-fixo", "business-test", new DateTimeOffset(new DateTime(2025, 7, 22, 12, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), "User", "admin@barbearia.com", true, true, "Admin", "senha123", "11977770092", 0, new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)) });
 
             migrationBuilder.CreateIndex(
                 name: "IX_Business_PlanId",

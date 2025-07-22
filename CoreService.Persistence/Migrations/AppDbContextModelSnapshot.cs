@@ -59,6 +59,17 @@ namespace CoreService.Persistence.Migrations
                     b.HasIndex("PlanId");
 
                     b.ToTable("Business", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "business-test",
+                            CreatedAt = new DateTimeOffset(new DateTime(2025, 7, 22, 12, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            IsActive = true,
+                            Name = "Barbearia Teste",
+                            PlanId = "plan-basic",
+                            Subdomain = "barbearia-teste"
+                        });
                 });
 
             modelBuilder.Entity("CoreService.Domain.Entities.Catalog", b =>
@@ -162,7 +173,7 @@ namespace CoreService.Persistence.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.Property<decimal>("Percentual")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(5,2)");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
@@ -269,6 +280,16 @@ namespace CoreService.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Plan", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "plan-basic",
+                            CreatedAt = new DateTimeOffset(new DateTime(2025, 7, 22, 12, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            MaxProfessionals = 5,
+                            MaxService = 10,
+                            Name = "Basic"
+                        });
                 });
 
             modelBuilder.Entity("CoreService.Domain.Entities.User", b =>
@@ -334,22 +355,15 @@ namespace CoreService.Persistence.Migrations
                     b.HasDiscriminator().HasValue("User");
 
                     b.UseTphMappingStrategy();
-                });
-
-            modelBuilder.Entity("CoreService.Domain.Entities.UserBarber", b =>
-                {
-                    b.HasBaseType("CoreService.Domain.Entities.User");
-
-                    b.HasDiscriminator().HasValue("UserBarber");
 
                     b.HasData(
                         new
                         {
                             Id = "admin-user-id-fixo",
                             BusinessId = "business-test",
-                            CreatedAt = new DateTimeOffset(new DateTime(2025, 7, 22, 0, 21, 51, 239, DateTimeKind.Unspecified).AddTicks(9998), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedAt = new DateTimeOffset(new DateTime(2025, 7, 22, 12, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             Email = "admin@barbearia.com",
-                            IsActive = false,
+                            IsActive = true,
                             IsMainProfile = true,
                             Name = "Admin",
                             PasswordHash = "senha123",
@@ -357,6 +371,13 @@ namespace CoreService.Persistence.Migrations
                             Rules = 0,
                             UpdatedAt = new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                         });
+                });
+
+            modelBuilder.Entity("CoreService.Domain.Entities.UserBarber", b =>
+                {
+                    b.HasBaseType("CoreService.Domain.Entities.User");
+
+                    b.HasDiscriminator().HasValue("UserBarber");
                 });
 
             modelBuilder.Entity("CoreService.Domain.Entities.Business", b =>

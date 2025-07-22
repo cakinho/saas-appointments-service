@@ -137,6 +137,29 @@ public class AppDbContext : DbContext, IApplicationDbContext
             .WithMany()
             .HasForeignKey(i => i.CatalogId);
 
+        modelBuilder.Entity<Catalog>()
+            .Property(c => c.Price)
+            .HasColumnType("decimal(18,2)");
+
+        modelBuilder.Entity<Commission>()
+            .Property(c => c.TotalValue)
+            .HasColumnType("decimal(18,2)");
+
+        modelBuilder.Entity<CommissionRule>()
+            .Property(cr => cr.Percentual)
+            .HasColumnType("decimal(5,2)");
+
+        modelBuilder.Entity<Order>()
+            .Property(o => o.TotalCommission)
+            .HasColumnType("decimal(18,2)");
+
+        modelBuilder.Entity<OrderItem>()
+            .Property(oi => oi.CommissionValue)
+            .HasColumnType("decimal(18,2)");
+
+        modelBuilder.Entity<OrderItem>()
+            .Property(oi => oi.UnitPrice)
+            .HasColumnType("decimal(18,2)");
         
         // Seed
         SeedData.Inicializar(modelBuilder);
