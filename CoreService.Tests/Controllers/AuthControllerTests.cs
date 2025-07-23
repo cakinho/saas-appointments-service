@@ -45,7 +45,7 @@ public class AuthControllerTests
 
         _mockMediator.Verify(m => m.Send(It.Is<LoginRequest>(r =>
             r.Email == loginRequest.Email &&
-            r.Senha == loginRequest.Senha
+            r.Password == loginRequest.Password
         ), It.IsAny<CancellationToken>()), Times.Once);
     }
 

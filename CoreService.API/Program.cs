@@ -72,6 +72,19 @@ builder.Services.AddSwaggerGen();
 // Application Layer
 builder.Services.AddApplicationServices(builder.Configuration);
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
+    {
+        policy
+            .AllowAnyOrigin()
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
+
+
 var app = builder.Build();
 
 #if DEBUG
@@ -79,6 +92,7 @@ app.UseSwagger();
 app.UseSwaggerUI();
 #endif
 
+app.UseCors("AllowAll");
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();

@@ -27,7 +27,7 @@ public class LoginHandler : IRequestHandler<LoginRequest, LoginResponse>
         if (user == null)
             throw new UnauthorizedAccessException("Usuário ou senha inválidos.");
 
-        if (!_hashService.Verify(request.Senha, user.PasswordHash))
+        if (!_hashService.Verify(request.Password, user.PasswordHash))
             throw new UnauthorizedAccessException("Credenciais inválidas.");
 
         var token = _jwtTokenService.GenerateToken(user.Id, user.Name, user.Rules);
