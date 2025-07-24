@@ -6,6 +6,7 @@ public interface IUserContextService
 {
     string UsuarioId { get; }
     string BarbeiroId { get; }
+    string BusinessId { get; }
     UserRules UserRules { get; }
     bool IsAdmin { get; }
 }

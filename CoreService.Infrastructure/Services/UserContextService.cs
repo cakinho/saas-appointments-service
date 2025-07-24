@@ -17,6 +17,8 @@ public class UserContextService : IUserContextService
 
     public string BarbeiroId => _httpContextAccessor.HttpContext?.User?.FindFirst("barbeiroId")?.Value;
 
+    public string BusinessId => _httpContextAccessor.HttpContext?.User?.FindFirst("businessId")?.Value;
+
     public UserRules UserRules
     {
         get

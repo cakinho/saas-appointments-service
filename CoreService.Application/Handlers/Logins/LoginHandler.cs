@@ -30,7 +30,7 @@ public class LoginHandler : IRequestHandler<LoginRequest, LoginResponse>
         if (!_hashService.Verify(request.Password, user.PasswordHash))
             throw new UnauthorizedAccessException("Credenciais inválidas.");
 
-        var token = _jwtTokenService.GenerateToken(user.Id, user.Name, user.Rules);
+        var token = _jwtTokenService.GenerateToken(user.Id, user.Name, user.Rules, user.BusinessId);
 
         return new LoginResponse
         {

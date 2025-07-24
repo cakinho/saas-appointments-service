@@ -16,7 +16,7 @@ public class AuthorizeRoleAttribute(params UserRules[] perfis) : Attribute, IAut
             return;
         }
 
-        var userClaim = user.FindFirst("rule")?.Value;
+        var userClaim = user.FindFirst("perfil")?.Value;
 
         if (userClaim == null || !Enum.TryParse(userClaim, out UserRules perfil))
         {

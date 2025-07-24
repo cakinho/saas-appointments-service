@@ -28,9 +28,16 @@ public class CatalogController : ControllerBase
 
     [AuthorizeRole(UserRules.AdminUser, UserRules.User)]
     [HttpGet]
-    public async Task<IActionResult> Listar()
+    public async Task<IActionResult> Listar([FromQuery] CatalogTypeEnum? type, [FromQuery] CatalogStatus? status)
     {
-        var result = await _mediator.Send(new GetCatalogListQuery());
+        // Validação de multi-tenancy - BusinessId sempre vem do token, não do parâmetro
+        var query = new GetCatalogListQuery
+        {
+            Type = type,
+            Status = status
+        };
+        
+        var result = await _mediator.Send(query);
         return Ok(result);
     }
 }

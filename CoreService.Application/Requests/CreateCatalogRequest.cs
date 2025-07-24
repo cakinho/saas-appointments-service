@@ -9,4 +9,7 @@ public class CreateCatalogRequest : IRequest<string>
     public decimal UnitValue { get; set; }
     public CatalogTypeEnum Type { get; set; }
     public int Stock { get; set; }
+    public string? Description { get; set; }
+    public int? Duration { get; set; }
+    public int? BufferMinutos { get; set; }
 }

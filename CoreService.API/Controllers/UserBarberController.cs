@@ -1,4 +1,5 @@
 using CoreService.API.Attributes;
+using CoreService.Application.Queries.Client;
 using CoreService.Application.Requests;
 using CoreService.Domain.Enumerations;
 using MediatR;
@@ -32,6 +33,21 @@ public class UserBarberController : ControllerBase
         request.BarbeiroId = barberId;
         await _mediator.Send(request);
         return NoContent();
+    }
+
+    [AuthorizeRole(UserRules.AdminUser, UserRules.User)]
+    [HttpGet]
+    public async Task<IActionResult> Listar([FromQuery] bool? isActive, [FromQuery] string? name)
+    {
+        // Validação de multi-tenancy - BusinessId sempre vem do token, não do parâmetro
+        var query = new GetUserBarberListQuery
+        {
+            IsActive = isActive,
+            Name = name
+        };
+        
+        var result = await _mediator.Send(query);
+        return Ok(result);
     }
 
     [AuthorizeRole(UserRules.AdminUser, UserRules.User)]

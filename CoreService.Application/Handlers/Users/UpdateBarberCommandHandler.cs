@@ -31,6 +31,12 @@ public class UpdateBarberCommandHandler : IRequestHandler<UpdateBarberRequest>
         if (barber == null)
             throw new KeyNotFoundException("Barbeiro não encontrado.");
 
+        // Validação de multi-tenancy - verificar se o barbeiro pertence ao mesmo negócio do usuário logado
+        // Como não temos acesso ao BusinessId via IUserAccessor, vamos buscar o usuário logado
+        var currentUser = await _context.Users.FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
+        if (currentUser != null && barber.BusinessId != currentUser.BusinessId)
+            throw new UnauthorizedAccessException("Você não tem permissão para atualizar este barbeiro.");
+
         barber.Email = request.Email;
         barber.Phone = request.Telefone;
 

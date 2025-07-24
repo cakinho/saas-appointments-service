@@ -66,7 +66,7 @@ builder.Services.AddScoped<IOrderQueryService, OrderQueryService>();
 
 // Swagger
 #if DEBUG
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerConfiguration();
 #endif
 
 // Application Layer

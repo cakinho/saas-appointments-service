@@ -11,12 +11,18 @@ namespace CoreService.Tests.Handlers;
 public class CreateCatalogoHandlerTests
 {
     private readonly Mock<IApplicationDbContext> _contextMock;
+    private readonly Mock<IUserContextService> _userContextServiceMock;
     private readonly CreateCatalogoHandler _sut; // System under test
 
     public CreateCatalogoHandlerTests()
     {
         _contextMock = new Mock<IApplicationDbContext>();
-        _sut = new CreateCatalogoHandler(_contextMock.Object);
+        _userContextServiceMock = new Mock<IUserContextService>();
+        
+        // Setup do mock para retornar um BusinessId válido
+        _userContextServiceMock.Setup(x => x.BusinessId).Returns("test-business-id");
+        
+        _sut = new CreateCatalogoHandler(_contextMock.Object, _userContextServiceMock.Object);
     }
 
     [Fact]

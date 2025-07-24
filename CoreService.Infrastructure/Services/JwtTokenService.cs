@@ -13,6 +13,7 @@ public class JwtTokenService : IJwtTokenService
     private const string BarbeiroIdClaimType = "barbeiroId";
     private const string UsuarioIdClaimType = "usuarioId";
     private const string PerfilCliamType = "perfil";
+    private const string BusinessIdClaimType = "businessId";
     private readonly IConfiguration _configuration;
 
     public JwtTokenService(IConfiguration configuration)
@@ -20,7 +21,7 @@ public class JwtTokenService : IJwtTokenService
         _configuration = configuration;
     }
 
-    public string GenerateToken(string usuarioId, string nome, UserRules perfil)
+    public string GenerateToken(string usuarioId, string nome, UserRules perfil, string businessId)
     {
         var claims = new List<Claim>
         {
@@ -29,7 +30,8 @@ public class JwtTokenService : IJwtTokenService
             new(ClaimTypes.Role, perfil.ToString()),
             new(PerfilCliamType, perfil.ToString()),
             new(BarbeiroIdClaimType, usuarioId),
-            new(UsuarioIdClaimType, usuarioId)
+            new(UsuarioIdClaimType, usuarioId),
+            new(BusinessIdClaimType, businessId)
         };
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]!));

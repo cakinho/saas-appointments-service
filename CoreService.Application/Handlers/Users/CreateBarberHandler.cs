@@ -13,11 +13,13 @@ public class CreateBarberHandler : IRequestHandler<CreateBarberRequest, string>
 {
     private readonly IApplicationDbContext _context;
     private readonly IHashService _hashService;
+    private readonly IUserContextService _userContextService;
 
-    public CreateBarberHandler(IApplicationDbContext context, IHashService hashService)
+    public CreateBarberHandler(IApplicationDbContext context, IHashService hashService, IUserContextService userContextService)
     {
         _context = context;
         _hashService = hashService;
+        _userContextService = userContextService;
     }
 
     public async Task<string> Handle(CreateBarberRequest request, CancellationToken cancellationToken)
@@ -41,7 +43,7 @@ public class CreateBarberHandler : IRequestHandler<CreateBarberRequest, string>
             Rules = UserRules.User,
             Phone = request.Telefone,
             IsActive = true,
-            BusinessId = "123",
+            BusinessId = _userContextService.BusinessId,
             IsMainProfile = false,
             UpdatedAt = DateTime.UtcNow
         };
