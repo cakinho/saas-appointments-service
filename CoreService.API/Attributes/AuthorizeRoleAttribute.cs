@@ -1,10 +1,9 @@
-using CoreService.Domain.Enumerations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace CoreService.API.Attributes;
 
-public class AuthorizeRoleAttribute(params UserRules[] perfis) : Attribute, IAuthorizationFilter
+public class AuthorizeRoleAttribute(params string[] perfis) : Attribute, IAuthorizationFilter
 {
     public void OnAuthorization(AuthorizationFilterContext context)
     {
@@ -18,13 +17,13 @@ public class AuthorizeRoleAttribute(params UserRules[] perfis) : Attribute, IAut
 
         var userClaim = user.FindFirst("perfil")?.Value;
 
-        if (userClaim == null || !Enum.TryParse(userClaim, out UserRules perfil))
+        if (userClaim == null)
         {
             context.Result = new ForbidResult();
             return;
         }
 
-        if (!perfis.Contains(perfil))
+        if (!perfis.Contains(userClaim))
         {
             context.Result = new ForbidResult();
         }

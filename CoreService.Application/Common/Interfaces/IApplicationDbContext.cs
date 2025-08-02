@@ -5,13 +5,12 @@ namespace CoreService.Application.Common.Interfaces;
 
 public interface IApplicationDbContext
 {
-    DbSet<User> Users { get; }
-    DbSet<Order> Orders { get; }
-    DbSet<Client> Clients { get; }
-    DbSet<OrderItem> OrderItems { get; }
-    DbSet<Catalog> Catalogs { get; }
-    DbSet<Commission> Commissions { get; }
-    DbSet<CommissionRule> CommissionRules { get; }
+    DbSet<BlockedDate> BlockedDates { get; }
+    DbSet<AvailabilityBreak> AvailabilityBreaks { get; }
+    DbSet<ProfessionalAvailabilityRule> ProfessionalAvailabilityRules { get; }
+    DbSet<ProfessionalService> ProfessionalServices { get; }
+    DbSet<ProfessionalPublicLink> ProfessionalPublicLinks { get; }
+    DbSet<Appointment> Appointments { get; }
 
     DbSet<T> Set<T>() where T : class;
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);

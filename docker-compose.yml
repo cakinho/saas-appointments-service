@@ -12,17 +12,45 @@ services:
     volumes:
       - core_data:/var/opt/mssql
 
+  redis:
+    image: redis:7-alpine
+    container_name: core-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
   api:
     build: .
     image: core-service-api:latest
     container_name: core-service-api
     depends_on:
       - core-db
+      - redis
     ports:
       - "5001:80"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ConnectionStrings__CoreDb=Server=core-db,1433;Database=core;User Id=sa;Password=Core@123456;TrustServerCertificate=True;
+      - ConnectionStrings__Redis=redis:6379
+      - Redis__ConnectionString=redis:6379
+      - Redis__Database=0
+      - Redis__KeyPrefix=availability:
+      - Redis__DefaultTTL=01:00:00
+      - Redis__MaxRetries=3
+      - Redis__RetryDelay=00:00:01
+      - Cache__RulesTTL=02:00:00
+      - Cache__ServicesTTL=01:00:00
+      - Cache__BlockedDatesTTL=00:15:00
+      - Cache__EnableMetrics=true
+      - Cache__EnableHealthCheck=true
 
 volumes:
   core_data:
+  redis_data:

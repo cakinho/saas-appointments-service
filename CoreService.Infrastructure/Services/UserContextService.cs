@@ -1,5 +1,4 @@
 using CoreService.Application.Common.Interfaces;
-using CoreService.Domain.Enumerations;
 using Microsoft.AspNetCore.Http;
 
 namespace CoreService.Infrastructure.Services;
@@ -19,14 +18,7 @@ public class UserContextService : IUserContextService
 
     public string BusinessId => _httpContextAccessor.HttpContext?.User?.FindFirst("businessId")?.Value;
 
-    public UserRules UserRules
-    {
-        get
-        {
-            var perfilClaim = _httpContextAccessor.HttpContext?.User?.FindFirst("perfil")?.Value;
-            return Enum.TryParse(perfilClaim, out UserRules perfil) ? perfil : UserRules.User;
-        }
-    }
+    public string UserRules => _httpContextAccessor.HttpContext?.User?.FindFirst("perfil")?.Value ?? "User";
 
-    public bool IsAdmin => UserRules == UserRules.AdminUser;
+    public bool IsAdmin => UserRules == "AdminUser";
 }

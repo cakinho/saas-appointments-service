@@ -2,7 +2,6 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using CoreService.Application.Common.Interfaces;
-using CoreService.Domain.Enumerations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 
@@ -21,14 +20,14 @@ public class JwtTokenService : IJwtTokenService
         _configuration = configuration;
     }
 
-    public string GenerateToken(string usuarioId, string nome, UserRules perfil, string businessId)
+    public string GenerateToken(string usuarioId, string nome, string perfil, string businessId)
     {
         var claims = new List<Claim>
         {
             new(ClaimTypes.NameIdentifier, usuarioId),
             new(ClaimTypes.Name, nome),
-            new(ClaimTypes.Role, perfil.ToString()),
-            new(PerfilCliamType, perfil.ToString()),
+            new(ClaimTypes.Role, perfil),
+            new(PerfilCliamType, perfil),
             new(BarbeiroIdClaimType, usuarioId),
             new(UsuarioIdClaimType, usuarioId),
             new(BusinessIdClaimType, businessId)

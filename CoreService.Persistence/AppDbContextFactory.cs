@@ -15,7 +15,7 @@ public class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>
             .Build();
 
         var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
-        optionsBuilder.UseSqlServer(configuration.GetConnectionString("CoreDb"));
+        optionsBuilder.UseNpgsql(configuration.GetConnectionString("CoreDb"));
 
         return new AppDbContext(optionsBuilder.Options);
     }
